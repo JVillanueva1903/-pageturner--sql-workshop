@@ -35,21 +35,42 @@ FROM Books
 WHERE StockQuantity = 0;
 
 # Tier 2 — Summarizing Data Skills: COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING
-8. How many books does the store carry in total?
+#8. How many books does the store carry in total?
+SELECT COUNT(*) AS TotalBooks
+FROM Books;
 
-9. What is the average price of a book? (Round it to 2 decimal places.)
+#9. What is the average price of a book? (Round it to 2 decimal places.)
+SELECT ROUND(AVG(Price), 2) AS AveragePrice
+FROM Books;
+#10. What are the highest and lowest book prices in the store?
+SELECT
+    MAX(Price) AS HighestPrice,
+    MIN(Price) AS LowestPrice
+FROM Books;
+#11. How many books belong to each genre? Show the genre_id and the count. (Stretch the moment you're comfortable: show the genre name instead of its id — that needs a join, which is Tier 3.)
+SELECT Genre_ID, COUNT(*) AS BookCount
+FROM Books
+GROUP BY Genre_ID;
 
-10. What are the highest and lowest book prices in the store?
-11. How many books belong to each genre? Show the genre_id and the count. (Stretch
-the moment you're comfortable: show the genre name instead of its id — that needs a
-join, which is Tier 3.)
-12. What is the total stock quantity held in each genre?
-13. List only the genres that contain more than 3 books.
-14. For each order status (Completed, Shipped, etc.), count how many orders have it.
-Tier 3 — Combining Tables with JOINs
-Skills: INNER JOIN, LEFT JOIN, joining 3+ tables, grouping across joins
-15. List each book title alongside its author's full name (first and last name).
-16. List each book title alongside its genre name.
+#12. What is the total stock quantity held in each genre?
+SELECT Genre_ID, SUM(StockQuantity) AS TotalStock
+FROM Books
+GROUP BY Genre_ID;
+#13. List only the genres that contain more than 3 books.
+SELECT Genre_ID, COUNT(*) AS BookCount
+FROM Books
+GROUP BY Genre_ID
+HAVING COUNT(*) > 3;
+#14. For each order status (Completed, Shipped, etc.), count how many orders have it.
+SELECT Status, COUNT(*) AS OrderCount
+FROM Orders
+GROUP BY Status;
+
+#Tier 3 — Combining Tables with JOINs Skills: INNER JOIN, LEFT JOIN, joining 3+ tables, grouping across joins
+#15. List each book title alongside its author's full name (first and last name).
+
+#16. List each book title alongside its genre name.
+
 17. Show every order's order id, order date, and the customer's full name.
 6
 18. Show each order item's book title, quantity, and unit price.
