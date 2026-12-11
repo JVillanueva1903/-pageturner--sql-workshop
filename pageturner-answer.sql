@@ -1,13 +1,32 @@
 Tier 1 — Querying a Single Table
 Skills: SELECT, WHERE, ORDER BY, DISTINCT, LIMIT, LIKE
+
 1. List every book's title and price, with the most expensive first.
+SELECT Title, Price
+FROM Books
+ORDER BY Price DESC;
+
 2. Show the titles and publication years of all books published after the year 2000.
+SELECT Title, PublicationYear
+FROM Books
+WHERE PublicationYear > 2000;
+
 3. List the full details of all customers from the USA.
+SELECT *
+FROM Customers
+WHERE Country = 'USA'
+
 4. The marketing team wants to know which countries we have customers in. List each
 country only once.
+SELECT DISTINCT Country
+FROM Customers
+ORDER BY Country;
+
 5. Show the 5 cheapest books (title and price).
+
 6. Find every book whose title contains the word "Foundation".
 7. List all books that are out of stock (stock quantity of 0).
+
 Tier 2 — Summarizing Data
 Skills: COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING
 8. How many books does the store carry in total?
