@@ -68,21 +68,58 @@ GROUP BY Status;
 
 #Tier 3 — Combining Tables with JOINs Skills: INNER JOIN, LEFT JOIN, joining 3+ tables, grouping across joins
 #15. List each book title alongside its author's full name (first and last name).
-
+SELECT b.Title,
+       CONCAT(a.FirstName, ' ', a.LastName) AS AuthorName
+FROM Books b
+JOIN Authors a
+    ON b.Author_ID = a.Author_ID;
 #16. List each book title alongside its genre name.
+SELECT b.Title, g.Genre_Name
+FROM Books b
+JOIN Genres g
+    ON b.Genre_ID = g.Genre_ID;
+#17. Show every order's order id, order date, and the customer's full name.
+SELECT o.Order_ID,
+       o.Order_Date,
+       CONCAT(c.FirstName, ' ', c.LastName) AS CustomerName
+FROM Orders o
+JOIN Customers c
+    ON o.Customer_ID = c.Customer_ID;
+#18. Show each order item's book title, quantity, and unit price.
+SELECT b.Title,
+       oi.Quantity,
+       oi.UnitPrice
+FROM OrderItems oi
+JOIN Books b
+    ON oi.Book_ID = b.Book_ID;
+# 19. List every author and how many books they have written. Authors with no books should still appear, showing a count of 0.
+SELECT
+    a.Author_ID,
+    CONCAT(a.FirstName, ' ', a.LastName) AS AuthorName,
+    COUNT(b.Book_ID) AS BookCount
+FROM Authors a
+LEFT JOIN Books b
+    ON a.Author_ID = b.Author_ID
+GROUP BY a.Author_ID, a.FirstName, a.LastName;
+#20. List every customer's full name and how many orders they have placed. Customers who have never ordered should still appear, showing 0.
+SELECT
+    CONCAT(c.FirstName, ' ', c.LastName) AS CustomerName,
+    COUNT(o.Order_ID) AS OrderCount
+FROM Customers c
+LEFT JOIN Orders o
+    ON c.Customer_ID = o.Customer_ID
+GROUP BY c.Customer_ID, c.FirstName, c.LastName;
+#21. For each book that has at least one review, show its title and its average rating(rounded to 1 decimal place).
+SELECT b.Title,
+       ROUND(AVG(r.Rating), 1) AS AverageRating
+FROM Books b
+JOIN Reviews r
+    ON b.Book_ID = r.Book_ID
+GROUP BY b.Book_ID, b.Title;
+# Tier 4 — Subqueries & Nested Questions
+# Skills: subqueries in WHERE, NOT IN / NOT EXISTS, combining everything
+# 22. Find all books priced above the average book price.
 
-17. Show every order's order id, order date, and the customer's full name.
-6
-18. Show each order item's book title, quantity, and unit price.
-19. List every author and how many books they have written. Authors with no books should
-still appear, showing a count of 0.
-20. List every customer's full name and how many orders they have placed. Customers who
-have never ordered should still appear, showing 0.
-21. For each book that has at least one review, show its title and its average rating
-(rounded to 1 decimal place).
-Tier 4 — Subqueries & Nested Questions
-Skills: subqueries in WHERE, NOT IN / NOT EXISTS, combining everything
-22. Find all books priced above the average book price.
 23. Find all books that have never been ordered (they appear in books but never in
 order_items).
 24. Find all customers who have never placed an order.
